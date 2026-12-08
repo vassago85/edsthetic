@@ -12,11 +12,6 @@
       @endif
     </div>
     <p class="note">Gauteng. Outside Gauteng we charge AA rates for travel.</p>
-    @auth
-      @unless ($heroImage)
-      <span class="stand-in">Stand-in. Replace by selecting a hero photo in Site settings.</span>
-      @endunless
-    @endauth
   </div>
   <div class="hero-photo">
     @if ($heroImage)
