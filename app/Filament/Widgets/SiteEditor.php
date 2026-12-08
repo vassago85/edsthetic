@@ -5,47 +5,42 @@ namespace App\Filament\Widgets;
 use App\Filament\Pages\ManageBusinessSettings;
 use App\Filament\Pages\ManageContentSettings;
 use App\Filament\Pages\ManageHomepagePhotos;
-use App\Filament\Resources\Users\UserResource;
-use App\Models\User;
-use Filament\Facades\Filament;
+use App\Filament\Resources\Enquiries\EnquiryResource;
+use App\Filament\Resources\Projects\ProjectResource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class SiteEditor extends StatsOverviewWidget
 {
-    protected static ?int $sort = 0;
+    protected static ?int $sort = 2;
 
     protected int|string|array $columnSpan = 'full';
 
-    protected function getColumns(): int|array|null
+    protected function getColumns(): int
     {
-        return 5;
+        return 4;
     }
 
     protected function getStats(): array
     {
         return [
-            Stat::make('Business details', 'Edit')
-                ->description('Name, phone, email, address, hours')
-                ->icon(Heroicon::OutlinedBuildingOffice)
-                ->url(ManageBusinessSettings::getUrl()),
-            Stat::make('Page content', 'Edit')
-                ->description('Hero, aftercare and terms')
-                ->icon(Heroicon::OutlinedDocumentText)
-                ->url(ManageContentSettings::getUrl()),
+            Stat::make('Enquiries', 'View')
+                ->description('Quote requests from customers')
+                ->icon(Heroicon::OutlinedInbox)
+                ->url(EnquiryResource::getUrl()),
+            Stat::make('Gallery', 'Manage')
+                ->description('Add and publish completed projects')
+                ->icon(Heroicon::OutlinedPhoto)
+                ->url(ProjectResource::getUrl()),
             Stat::make('Homepage photos', 'Upload')
                 ->description('Hero, owner portrait, hardware close-ups')
                 ->icon(Heroicon::OutlinedCamera)
                 ->url(ManageHomepagePhotos::getUrl()),
-            Stat::make('Users', (string) User::query()->count())
-                ->description('Add admins and change passwords')
-                ->icon(Heroicon::OutlinedUsers)
-                ->url(UserResource::getUrl()),
-            Stat::make('Your password', 'Change')
-                ->description(Filament::auth()->user()?->email)
-                ->icon(Heroicon::OutlinedKey)
-                ->url(Filament::getProfileUrl()),
+            Stat::make('Website content', 'Edit')
+                ->description('Hero, aftercare and terms')
+                ->icon(Heroicon::OutlinedDocumentText)
+                ->url(ManageContentSettings::getUrl()),
         ];
     }
 }

@@ -73,6 +73,10 @@ class LaunchChecklistTest extends TestCase
         $this->get('/admin/manage-content-settings')->assertOk();
         $this->get('/admin/manage-homepage-photos')->assertOk();
         $this->get('/admin/profile')->assertOk();
+
+        $this->get('/admin')
+            ->assertOk()
+            ->assertSee('Charsley Digital', false);
     }
 
     public function test_seeded_business_and_content_forms_can_be_saved(): void
