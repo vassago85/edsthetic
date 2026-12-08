@@ -2,7 +2,7 @@
 
 Server path: `/opt/edsthetic`  
 Public URL: `https://edsthetic.co.za`  
-NPM upstream: `127.0.0.1:8084`
+NPM upstream: `127.0.0.1:8087`
 
 ## First boot
 
@@ -29,7 +29,7 @@ cd /opt/edsthetic
 docker compose build --no-cache app
 docker compose up -d
 docker compose ps
-curl -fsS http://127.0.0.1:8084/up
+curl -fsS http://127.0.0.1:8087/up
 ```
 
 Create the first admin:
@@ -41,7 +41,7 @@ docker exec -it edsthetic-app php artisan admin:create \
   --password='choose-a-strong-password'
 ```
 
-Nginx Proxy Manager: proxy host `edsthetic.co.za` → `http://127.0.0.1:8084`, force SSL.
+Nginx Proxy Manager: proxy host `edsthetic.co.za` → `http://127.0.0.1:8087`, force SSL.
 
 ## Rebuild after a code push
 
