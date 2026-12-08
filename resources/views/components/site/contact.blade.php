@@ -2,6 +2,8 @@
 @php
     $tel = \App\Support\Phone::tel($business->phone);
     $whatsapp = \App\Support\Phone::whatsappChat($business->whatsapp_number, $business->phone, 'Hello, I would like a quote.');
+    $address = trim((string) $business->address);
+    $showAddress = $address !== '' && ! preg_match('/^\[.*\]$/', $address);
 @endphp
 <section id="contact" aria-labelledby="contact-heading">
   <div class="wrap contact">
@@ -19,10 +21,12 @@
           <dt>Email</dt>
           <dd><a href="mailto:{{ $business->email }}">{{ $business->email }}</a></dd>
         </div>
+        @if ($showAddress)
         <div>
           <dt>Workshop</dt>
-          <dd>{{ $business->address }}</dd>
+          <dd>{{ $address }}</dd>
         </div>
+        @endif
         <div>
           <dt>Hours</dt>
           <dd>{{ $business->hours }}</dd>

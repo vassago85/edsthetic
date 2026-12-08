@@ -40,7 +40,7 @@ class SeoTest extends TestCase
             ->assertSee('HomeAndConstructionBusiness', false)
             ->assertSee('hasOfferCatalog', false)
             ->assertSee('"@type":"HowTo"', false)
-            ->assertSee('[address]', false)
+            ->assertDontSee('[address]', false)
             ->assertSee('A deposit of <mark>[X]%</mark>', false);
 
         $this->get('/sitemap.xml')

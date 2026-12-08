@@ -43,6 +43,11 @@ class SiteProfile
         $businessId = url('/').'#business';
         $page = url('/');
 
+        $address = ['@type' => 'PostalAddress', 'addressCountry' => 'ZA'];
+        if (self::hasRealValue($business->address)) {
+            $address['streetAddress'] = $business->address;
+        }
+
         $organization = [
             '@type' => ['HomeAndConstructionBusiness', 'LocalBusiness'],
             '@id' => $businessId,
@@ -52,11 +57,7 @@ class SiteProfile
             'url' => $page,
             'telephone' => $business->phone,
             'email' => $business->email,
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => $business->address,
-                'addressCountry' => 'ZA',
-            ],
+            'address' => $address,
             'openingHours' => $business->hours,
             'areaServed' => [
                 '@type' => 'AdministrativeArea',
@@ -218,11 +219,17 @@ class SiteProfile
         }
 
         $lines[] = '- Email: '.$business->email;
-        $lines[] = '- Workshop: '.$business->address;
+        if (self::hasRealValue($business->address)) {
+            $lines[] = '- Workshop: '.$business->address;
+        }
         $lines[] = '- Hours: '.$business->hours;
         $lines[] = '- Areas: '.$business->service_area;
-        $lines[] = '- Registration: '.$business->registration_number;
-        $lines[] = '- VAT: '.$business->vat_number;
+        if (self::hasRealValue($business->registration_number)) {
+            $lines[] = '- Registration: '.$business->registration_number;
+        }
+        if (self::hasRealValue($business->vat_number)) {
+            $lines[] = '- VAT: '.$business->vat_number;
+        }
         $lines[] = '- Quote form: '.url('/').'#contact';
         $lines[] = '';
         $lines[] = '## Aftercare';
@@ -278,5 +285,20 @@ class SiteProfile
         $lines[] = '';
 
         return implode("\n", $lines)."\n";
+    }
+
+    private static function hasRealValue(?string $value): bool
+    {
+        if ($value === null) {
+            return false;
+        }
+
+        $trimmed = trim($value);
+
+        if ($trimmed === '') {
+            return false;
+        }
+
+        return ! preg_match('/^\[[^\]]+\]$/', $trimmed);
     }
 }
