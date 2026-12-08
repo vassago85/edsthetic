@@ -2,12 +2,12 @@
     /* Esthetic Renovations admin — custom widget styles */
     .er-stack { display: flex; flex-direction: column; gap: 1rem; }
     .er-quick-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .125rem; }
-    .er-quick-action { display: flex; align-items: center; gap: .75rem; padding: .625rem .75rem; border-radius: .375rem; text-decoration: none; color: inherit; transition: background-color .1s; }
+    .er-quick-action { display: flex; align-items: center; gap: .875rem; padding: .625rem .75rem; border-radius: .375rem; text-decoration: none; color: inherit; transition: background-color .1s; }
     .er-quick-action:hover { background: rgb(0 0 0 / 0.04); }
     html.dark .er-quick-action:hover { background: rgb(255 255 255 / 0.04); }
-    .er-quick-icon { display: inline-flex; align-items: center; justify-content: center; height: 2rem; width: 2rem; flex: none; border: 1px solid rgb(0 0 0 / .1); border-radius: .375rem; color: rgb(75 85 99); }
-    html.dark .er-quick-icon { border-color: rgb(255 255 255 / .1); color: rgb(156 163 175); }
-    .er-quick-icon svg { height: 1rem; width: 1rem; }
+    .er-quick-icon { display: inline-flex; align-items: center; justify-content: center; height: 1.25rem; width: 1.25rem; flex: none; color: rgb(75 85 99); }
+    html.dark .er-quick-icon { color: rgb(156 163 175); }
+    .er-quick-icon svg { height: 1.25rem; width: 1.25rem; }
     .er-quick-body { flex: 1; min-width: 0; }
     .er-quick-label { display: block; font-size: .875rem; font-weight: 500; color: rgb(17 24 39); line-height: 1.3; }
     html.dark .er-quick-label { color: rgb(243 244 246); }

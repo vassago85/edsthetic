@@ -19,7 +19,7 @@ class ManageBusinessSettings extends SettingsPage
 {
     protected static string $settings = BusinessSettings::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
     protected static ?string $navigationLabel = 'Business details';
 

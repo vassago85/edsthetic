@@ -18,7 +18,7 @@ class ManageContentSettings extends SettingsPage
 {
     protected static string $settings = ContentSettings::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
 
     protected static ?string $navigationLabel = 'Page content';
 
