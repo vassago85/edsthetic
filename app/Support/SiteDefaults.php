@@ -28,7 +28,7 @@ class SiteDefaults
             'instagram_url' => '',
             'meta_title' => 'Esthetic Renovations | Made to measure. Built with pride.',
             'meta_description' => 'Kitchens, built-ins, vanities, storage and carpentry across Gauteng. Made to measure, fitted by our own team.',
-            'callback_days' => '5–7',
+            'callback_days' => '5 to 7',
             'og_image' => null,
         ];
     }
@@ -39,18 +39,18 @@ class SiteDefaults
     public static function content(): array
     {
         return [
-            'hero_heading' => 'Kitchens, cupboards and carpentry, built in our own workshop.',
-            'hero_text' => 'We measure on site, build to the millimetre and fit it ourselves. The person who quotes your job is the person who stands in your kitchen on installation day.',
+            'hero_heading' => "Cabinets built for the house you're staying in.",
+            'hero_text' => "Kitchens, built-ins, offices and custom carpentry. Measured by us, fitted by us, and put together with hardware we'd use in our own homes.",
             'owner_heading' => "Who you'll deal with",
-            'owner_bio' => "<p>[Owner name] has been building cabinets since [year]. [One or two sentences in their own words: where they trained, why they started the business, what they care about on a job.]</p><p>[Team size] people work out of our workshop in [suburb]. We don't subcontract the joinery, so the standard you see in the samples is the standard you get.</p>",
-            'owner_signoff' => '[Owner name], owner',
+            'owner_bio' => "<p>Edwin Bell has been building cabinets since 2020. [In his own words: why he only fits top-end hardware.]</p><p>The person who quotes your job is the person who stands in your kitchen on installation day.</p>",
+            'owner_signoff' => 'Edwin Bell, owner',
             'lead_times' => [
-                ['label' => 'Quote call-out', 'duration' => '5–7 working days'],
-                ['label' => 'Measure to finished quote', 'duration' => '3–8 working days'],
-                ['label' => 'Melamine (from deposit)', 'duration' => '4–7 working days'],
+                ['label' => 'Site measure and quote', 'duration' => '5 to 7 working days'],
+                ['label' => 'Measure to finished quote', 'duration' => '3 to 8 working days'],
+                ['label' => 'Melamine (from deposit)', 'duration' => '4 to 7 working days'],
                 ['label' => 'Wrap (from deposit)', 'duration' => 'About 2 weeks'],
-                ['label' => 'Workshop prep / assembly', 'duration' => '1–3 days'],
-                ['label' => 'Installation', 'duration' => '2–10 working days'],
+                ['label' => 'Workshop prep and assembly', 'duration' => '1 to 3 days'],
+                ['label' => 'Installation', 'duration' => '2 to 10 working days'],
             ],
             'terms' => [
                 [
@@ -63,7 +63,7 @@ class SiteDefaults
                 ],
                 [
                     'heading' => 'Lead times and installation',
-                    'body' => '<p>We aim to respond to quote call-outs within <mark>5–7 working days</mark>. From measuring to a finished quote is typically <mark>3–8 working days</mark>. After the deposit clears, melamine delivery is usually <mark>4–7 working days</mark> and wrap delivery about <mark>2 weeks</mark>. Workshop prep is <mark>1–3 days</mark> and installation <mark>2–10 working days</mark>, depending on the size of the job. You provide clear access, power and a room ready for installation. If other trades or site conditions hold us up, we agree new dates with you before carrying on. Work outside Gauteng is quoted with AA rates.</p>',
+                    'body' => '<p>We aim to respond to quote call-outs within <mark>5 to 7 working days</mark>. From measuring to a finished quote is typically <mark>3 to 8 working days</mark>. After the deposit clears, melamine delivery is usually <mark>4 to 7 working days</mark> and wrap delivery about <mark>2 weeks</mark>. Workshop prep is <mark>1 to 3 days</mark> and installation <mark>2 to 10 working days</mark>, depending on the size of the job. You provide clear access, power and a room ready for installation. If other trades or site conditions hold us up, we agree new dates with you before carrying on. Work outside Gauteng is quoted with AA rates.</p>',
                 ],
                 [
                     'heading' => 'Changes to the job',

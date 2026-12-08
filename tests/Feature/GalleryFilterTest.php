@@ -42,8 +42,7 @@ class GalleryFilterTest extends TestCase
             ->assertSee('Kitchens')
             ->assertSee('Built-ins')
             ->assertDontSee('Vanities')
-            ->assertSee('class="tile tall"', false)
-            ->assertSee('class="tile wide"', false)
+            ->assertSee('class="tile"', false)
             ->call('setFilter', ProjectCategory::Kitchen->value);
 
         $html = $component->html();

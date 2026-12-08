@@ -1,13 +1,9 @@
-@props(['number' => 1, 'hasGallery' => false])
+@props(['hasGallery' => false])
 <section id="work" aria-labelledby="work-heading">
   <div class="wrap">
-    <x-site.section-head
-      :number="$number"
-      title="What we build"
-      heading-id="work-heading"
-      lede="Everything is made to measure for the room it goes into. No flat-pack carcasses squeezed into a space they weren't designed for."
-    />
-    <div class="services">
+    <h2 id="work-heading">What we build</h2>
+    <p class="lead">Everything is made to measure for the room it goes into. No flat-pack carcasses squeezed into a space they weren't designed for.</p>
+    <div class="service-list">
       @foreach (\App\Support\SiteProfile::services() as $service)
         @php
           $href = ($hasGallery && filled($service['category'] ?? null))
@@ -15,19 +11,21 @@
             : null;
         @endphp
         @if ($href)
-        <a class="service" href="{{ $href }}">
-          <x-site.service-icon :name="$service['icon']" />
+        <a class="service-row" href="{{ $href }}">
           <h3>{{ $service['name'] }}</h3>
           <p>{{ $service['description'] }}</p>
         </a>
         @else
-        <div class="service">
-          <x-site.service-icon :name="$service['icon']" />
+        <div class="service-row">
           <h3>{{ $service['name'] }}</h3>
           <p>{{ $service['description'] }}</p>
         </div>
         @endif
       @endforeach
+      {{--
+      Cabinet facelifts (restore when needed):
+      Refresh existing cabinets with new doors, wraps, handles and practical upgrades.
+      --}}
     </div>
   </div>
 </section>

@@ -14,15 +14,11 @@ class SiteProfile
     public static function services(): array
     {
         return [
-            ['name' => 'Kitchens', 'description' => 'New kitchens and refits, from carcasses and doors to pantries, islands and tops.', 'icon' => 'kitchen', 'category' => 'kitchen'],
-            ['name' => 'Built-in cupboards', 'description' => 'Bedroom wardrobes, walk-ins and linen cupboards planned around how you use them.', 'icon' => 'builtin', 'category' => 'builtin'],
-            ['name' => 'Cabinet facelifts', 'description' => 'Refresh existing cabinets with new doors, wraps, handles and practical upgrades.', 'icon' => 'custom', 'category' => 'custom'],
-            ['name' => 'Bathroom and makeup vanities', 'description' => 'Vanities and storage in moisture-resistant board, sealed properly for wet areas.', 'icon' => 'vanity', 'category' => 'vanity'],
-            ['name' => 'Heavy and smart storage', 'description' => 'Heavy-duty storage, add-ons and clever layouts that make the most of the space.', 'icon' => 'shelving', 'category' => null],
-            ['name' => 'Office cabinets and freestanding', 'description' => 'Office cabinets, desks and freestanding units built to fit the room and the work.', 'icon' => 'shelving', 'category' => null],
-            ['name' => 'Door hanging', 'description' => 'Hanging and adjusting doors so they close cleanly and last.', 'icon' => 'carpentry', 'category' => null],
-            ['name' => 'Maintenance and repairs', 'description' => 'Repairs, adjustments and add-ons on cabinets and joinery already in the home.', 'icon' => 'carpentry', 'category' => null],
-            ['name' => 'Custom pieces', 'description' => 'One-off furniture built from your sketch, a photo or a drawing we do together.', 'icon' => 'custom', 'category' => 'custom'],
+            ['name' => 'Kitchens', 'description' => 'New kitchens and full refits. Carcasses, doors, pantries, islands and tops.', 'icon' => 'kitchen', 'category' => 'kitchen'],
+            ['name' => 'Built-in cupboards', 'description' => 'Wardrobes, walk-ins and linen cupboards, sized to what goes in them.', 'icon' => 'builtin', 'category' => 'builtin'],
+            ['name' => 'Offices', 'description' => 'Desks, filing and shelving built around the room and the work.', 'icon' => 'shelving', 'category' => null],
+            ['name' => 'Bathrooms', 'description' => 'Vanities in moisture-resistant board, sealed properly at every edge.', 'icon' => 'vanity', 'category' => 'vanity'],
+            ['name' => 'Custom pieces and repairs', 'description' => 'One-off furniture from a sketch or photo, plus doors hung and old units sorted out.', 'icon' => 'custom', 'category' => 'custom'],
         ];
     }
 

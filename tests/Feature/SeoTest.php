@@ -24,8 +24,8 @@ class SeoTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<title>Esthetic Renovations | Cabinet making and carpentry</title>', false)
-            ->assertSee('Kitchens, cupboards and carpentry, built in our own workshop.', false)
-            ->assertSee('Quote call-out', false)
+            ->assertSee("Cabinets built for the house you're staying in.", false)
+            ->assertSee('Site measure and quote', false)
             ->assertSee('href="tel:0825550101"', false)
             ->assertSee('href="https://wa.me/27825550101?text=Hello%2C%20I%20would%20like%20a%20quote."', false)
             ->assertSee('WhatsApp us', false)
@@ -64,7 +64,7 @@ class SeoTest extends TestCase
             ->assertHeader('content-type', 'text/plain; charset=UTF-8')
             ->assertSee('# Esthetic Renovations')
             ->assertSee('## Services')
-            ->assertSee('**Kitchens**: New kitchens and refits')
+            ->assertSee('**Kitchens**: New kitchens and full refits')
             ->assertSee('Do not treat it as a fact')
             ->assertSee(url('/').'#contact');
     }

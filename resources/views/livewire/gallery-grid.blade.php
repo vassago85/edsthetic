@@ -5,12 +5,7 @@
 @if ($showSection)
 <section id="gallery" aria-labelledby="gallery-heading">
   <div class="wrap">
-    <x-site.section-head
-      :number="$number"
-      title="Recent work"
-      heading-id="gallery-heading"
-      lede="Jobs we've finished in the last while. Tap a photo to see it larger."
-    />
+    <h2 id="gallery-heading">Recent work</h2>
     @if ($projects->isNotEmpty())
     <div class="filters" role="group" aria-label="Filter recent work">
       <button type="button" wire:click="setFilter('all')" aria-pressed="{{ $filter === 'all' ? 'true' : 'false' }}">All</button>
@@ -23,23 +18,23 @@
         @php($cover = $project->getFirstMedia('photos'))
         <button
           type="button"
-          class="tile {{ $project->tile_size->cssClass() }}"
+          class="tile"
           @if ($filter !== 'all' && $project->category->value !== $filter) hidden @endif
           wire:click="open({{ $project->id }})"
           aria-label="View {{ $project->title }}"
         >
-          @if ($cover)
           <span class="cover">
+            @if ($cover)
             <img
               src="{{ $cover->getUrl('thumb') }}"
-              @if ($cover->getSrcset('thumb') !== '') srcset="{{ $cover->getSrcset('thumb') }}" sizes="(max-width: 860px) 50vw, 33vw" @endif
+              @if ($cover->getSrcset('thumb') !== '') srcset="{{ $cover->getSrcset('thumb') }}" sizes="(max-width: 820px) 100vw, 50vw" @endif
               alt="{{ $project->title }}, {{ $project->category->shortLabel() }}"
               loading="lazy"
               decoding="async"
             >
+            @endif
           </span>
-          @endif
-          <span class="cap">{{ $project->title }} · {{ $project->category->shortLabel() }}</span>
+          <span class="cap">{{ $project->title }} <em>· {{ $project->category->shortLabel() }}</em></span>
         </button>
       @endforeach
     </div>

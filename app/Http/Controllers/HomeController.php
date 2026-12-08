@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\SiteAsset;
 use App\Settings\BusinessSettings;
 use App\Settings\ContentSettings;
 use App\Support\SiteProfile;
@@ -14,13 +15,16 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         $business = app(BusinessSettings::class);
-        $ogImage = $this->openGraphImage($business);
+        $siteAsset = SiteAsset::current();
+        $ogImage = $siteAsset->heroUrl() ?? $this->openGraphImage($business);
         $showGallery = Project::query()->published()->exists();
 
         return view('home', [
             'business' => $business,
             'content' => app(ContentSettings::class),
             'ogImage' => $ogImage,
+            'ownerImage' => $siteAsset->ownerUrl(),
+            'hardwareTiles' => $siteAsset->hardwareTiles(),
             'showGallery' => $showGallery,
             'jsonLd' => json_encode(
                 SiteProfile::graph($business, app(ContentSettings::class), $ogImage),

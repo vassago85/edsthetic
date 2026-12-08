@@ -22,7 +22,7 @@
         </select>
     </label>
     <label>Tell us about the job<textarea name="msg" wire:model="message" rows="4" placeholder="Which room, rough size, the finish you like, when you'd want it done"></textarea></label>
-    <button class="btn btn-primary" type="submit" wire:loading.attr="disabled" wire:target="submit">Send quote request</button>
+    <button class="btn" type="submit" wire:loading.attr="disabled" wire:target="submit">Send enquiry</button>
     <div id="status" aria-live="polite">
         @if ($messages->isNotEmpty())
         <div class="status err">

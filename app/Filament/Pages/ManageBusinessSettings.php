@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages;
 
-use App\Models\Project;
 use App\Rules\EmailOrPlaceholder;
 use App\Rules\OptionalUrl;
 use App\Settings\BusinessSettings;
@@ -71,15 +70,15 @@ class ManageBusinessSettings extends SettingsPage
                 TextInput::make('meta_title')->label('Page title')->required()->maxLength(255)->columnSpanFull(),
                 TextInput::make('meta_description')->label('Meta description')->required()->maxLength(300)->columnSpanFull(),
                 Select::make('og_image')
-                    ->label('Open Graph image')
+                    ->label('Fallback share image')
+                    ->helperText('Used only if no hero photo is set under Homepage photos. Prefer uploading the hero there.')
                     ->options(fn (): array => Media::query()
-                        ->where('model_type', Project::class)
                         ->where('collection_name', 'photos')
                         ->with('model')
                         ->orderBy('id')
                         ->get()
                         ->mapWithKeys(fn (Media $media): array => [
-                            (string) $media->getKey() => ($media->model->title ?? 'Project').' — '.$media->file_name,
+                            (string) $media->getKey() => ($media->model->title ?? 'Photo').' - '.$media->file_name,
                         ])
                         ->all())
                     ->searchable()

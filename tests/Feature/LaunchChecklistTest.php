@@ -35,6 +35,7 @@ class LaunchChecklistTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="top"', false)
+            ->assertSee('id="hardware"', false)
             ->assertSee('id="work"', false)
             ->assertSee('id="owner"', false)
             ->assertSee('id="process"', false)
@@ -43,12 +44,10 @@ class LaunchChecklistTest extends TestCase
             ->assertSee('id="contact"', false)
             ->assertSee('href="#work"', false)
             ->assertSee('href="#aftercare"', false)
-            ->assertSee('href="#terms"', false)
             ->assertSee('href="#contact"', false)
-            ->assertSee('<dt>WhatsApp</dt>', false)
             ->assertSee('https://wa.me/27795117900', false)
             ->assertDontSee('id="gallery"', false)
-            ->assertDontSee('href="#gallery"', false)
+            ->assertDontSee('01 /', false)
             ->assertDontSee('Stand-in. Replace by selecting a hero photo', false)
             ->assertDontSee('Draft wording. Have it checked', false);
 
@@ -72,6 +71,7 @@ class LaunchChecklistTest extends TestCase
         $this->get('/admin/projects')->assertOk();
         $this->get('/admin/manage-business-settings')->assertOk();
         $this->get('/admin/manage-content-settings')->assertOk();
+        $this->get('/admin/manage-homepage-photos')->assertOk();
         $this->get('/admin/profile')->assertOk();
     }
 
@@ -215,7 +215,7 @@ class LaunchChecklistTest extends TestCase
         ]);
 
         Livewire::test(GalleryGrid::class)
-            ->assertSee('class="tile wide tall"', false)
+            ->assertSee('class="tile"', false)
             ->call('open', $project->id)
             ->assertSet('viewingId', $project->id)
             ->assertSet('photoIndex', 0)

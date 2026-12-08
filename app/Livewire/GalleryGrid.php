@@ -16,8 +16,6 @@ class GalleryGrid extends Component
 
     public int $photoIndex = 0;
 
-    public int $number = 3;
-
     public function mount(?string $category = null): void
     {
         $requested = $category ?? request()->query('category');
