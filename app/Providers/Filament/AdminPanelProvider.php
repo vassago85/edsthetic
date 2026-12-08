@@ -26,8 +26,18 @@ class AdminPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         FilamentView::registerRenderHook(
+            PanelsRenderHook::STYLES_AFTER,
+            fn (): View => ViewFacade::make('filament.layouts.admin-styles'),
+        );
+
+        FilamentView::registerRenderHook(
             PanelsRenderHook::SIDEBAR_FOOTER,
             fn (): View => ViewFacade::make('filament.layouts.sidebar-footer'),
+        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::TOPBAR_END,
+            fn (): View => ViewFacade::make('filament.layouts.topbar-end'),
         );
 
         return $panel

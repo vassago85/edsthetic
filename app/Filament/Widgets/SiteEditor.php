@@ -8,39 +8,51 @@ use App\Filament\Pages\ManageHomepagePhotos;
 use App\Filament\Resources\Enquiries\EnquiryResource;
 use App\Filament\Resources\Projects\ProjectResource;
 use Filament\Support\Icons\Heroicon;
-use Filament\Widgets\StatsOverviewWidget;
-use Filament\Widgets\StatsOverviewWidget\Stat;
+use Filament\Widgets\Widget;
 
-class SiteEditor extends StatsOverviewWidget
+class SiteEditor extends Widget
 {
     protected static ?int $sort = 2;
 
+    protected string $view = 'filament.widgets.quick-actions';
+
     protected int|string|array $columnSpan = 'full';
 
-    protected function getColumns(): int
-    {
-        return 4;
-    }
-
-    protected function getStats(): array
+    protected function getViewData(): array
     {
         return [
-            Stat::make('Enquiries', 'View')
-                ->description('Quote requests from customers')
-                ->icon(Heroicon::OutlinedInbox)
-                ->url(EnquiryResource::getUrl()),
-            Stat::make('Gallery', 'Manage')
-                ->description('Add and publish completed projects')
-                ->icon(Heroicon::OutlinedPhoto)
-                ->url(ProjectResource::getUrl()),
-            Stat::make('Homepage photos', 'Upload')
-                ->description('Hero, owner portrait, hardware close-ups')
-                ->icon(Heroicon::OutlinedCamera)
-                ->url(ManageHomepagePhotos::getUrl()),
-            Stat::make('Website content', 'Edit')
-                ->description('Hero, aftercare and terms')
-                ->icon(Heroicon::OutlinedDocumentText)
-                ->url(ManageContentSettings::getUrl()),
+            'actions' => [
+                [
+                    'label' => 'Add gallery project',
+                    'description' => 'Upload photos of a finished install',
+                    'icon' => Heroicon::OutlinedPlus,
+                    'url' => ProjectResource::getUrl('create'),
+                ],
+                [
+                    'label' => 'Homepage photos',
+                    'description' => 'Hero, owner portrait, hardware',
+                    'icon' => Heroicon::OutlinedCamera,
+                    'url' => ManageHomepagePhotos::getUrl(),
+                ],
+                [
+                    'label' => 'Website content',
+                    'description' => 'Hero, aftercare, terms',
+                    'icon' => Heroicon::OutlinedPencilSquare,
+                    'url' => ManageContentSettings::getUrl(),
+                ],
+                [
+                    'label' => 'Business details',
+                    'description' => 'Contact, SEO, registration',
+                    'icon' => Heroicon::OutlinedBuildingOffice2,
+                    'url' => ManageBusinessSettings::getUrl(),
+                ],
+                [
+                    'label' => 'All enquiries',
+                    'description' => 'Every quote request on file',
+                    'icon' => Heroicon::OutlinedInbox,
+                    'url' => EnquiryResource::getUrl(),
+                ],
+            ],
         ];
     }
 }

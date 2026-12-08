@@ -16,6 +16,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -45,7 +46,7 @@ class EnquiryResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Enquiry')->schema([
+            Section::make('Customer')->icon(Heroicon::OutlinedUser)->schema([
                 TextInput::make('name')->required()->maxLength(255),
                 TextInput::make('phone')->tel()->required()->maxLength(40),
                 TextInput::make('email')->email()->maxLength(255),
@@ -56,34 +57,44 @@ class EnquiryResource extends Resource
                     ->required(),
                 Textarea::make('message')->rows(5)->columnSpanFull(),
             ])->columns(2),
-            Section::make('Follow-up')->schema([
+            Section::make('Follow-up')->icon(Heroicon::OutlinedCalendarDays)->schema([
                 Select::make('status')
                     ->options(EnquiryStatus::class)
                     ->required(),
+                DateTimePicker::make('follow_up_at')
+                    ->label('Follow-up due')
+                    ->seconds(false)
+                    ->minutesStep(15)
+                    ->helperText('When do you need to get back to this customer?'),
                 Textarea::make('internal_notes')
+                    ->label('Internal notes')
                     ->rows(4)
-                    ->columnSpanFull(),
-            ]),
+                    ->columnSpanFull()
+                    ->helperText('Visible to admins only. Not sent to the customer.'),
+            ])->columns(2),
         ]);
     }
 
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Enquiry')->schema([
-                TextEntry::make('name'),
-                TextEntry::make('phone'),
-                TextEntry::make('email')->placeholder('Not given'),
-                TextEntry::make('suburb')->placeholder('Not given'),
+            Section::make('Customer')->icon(Heroicon::OutlinedUser)->schema([
+                TextEntry::make('name')->weight('bold'),
+                TextEntry::make('phone')->icon(Heroicon::OutlinedPhone)->copyable(),
+                TextEntry::make('email')->icon(Heroicon::OutlinedEnvelope)->copyable()->placeholder('Not given'),
+                TextEntry::make('suburb')->icon(Heroicon::OutlinedMapPin)->placeholder('Not given'),
                 TextEntry::make('job_type')->label('Job type')->badge(),
+                TextEntry::make('created_at')->icon(Heroicon::OutlinedClock)->dateTime()->label('Received'),
                 TextEntry::make('message')->placeholder('Not given')->columnSpanFull(),
-                TextEntry::make('created_at')->dateTime(),
-                TextEntry::make('ip_address')->label('IP address'),
             ])->columns(2),
-            Section::make('Follow-up')->schema([
+            Section::make('Follow-up')->icon(Heroicon::OutlinedCalendarDays)->schema([
                 TextEntry::make('status')->badge(),
-                TextEntry::make('read_at')->dateTime()->placeholder('Unread'),
-                TextEntry::make('internal_notes')->placeholder('None')->columnSpanFull(),
+                TextEntry::make('follow_up_at')
+                    ->label('Follow-up due')
+                    ->dateTime()
+                    ->placeholder('No follow-up scheduled'),
+                TextEntry::make('read_at')->label('First opened')->dateTime()->placeholder('Unread'),
+                TextEntry::make('internal_notes')->label('Internal notes')->placeholder('None')->columnSpanFull(),
             ])->columns(2),
         ]);
     }
@@ -92,19 +103,27 @@ class EnquiryResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
-                TextColumn::make('phone')->searchable(),
-                TextColumn::make('job_type')->label('Job type')->badge(),
+                TextColumn::make('name')->searchable()->sortable()->weight('medium'),
+                TextColumn::make('phone')->searchable()->toggleable(),
+                TextColumn::make('job_type')->label('Job')->badge(),
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (EnquiryStatus $state): string => $state->getColor())
                     ->sortable(),
-                TextColumn::make('created_at')->dateTime()->sortable(),
+                TextColumn::make('follow_up_at')
+                    ->label('Follow-up')
+                    ->dateTime('j M, H:i')
+                    ->placeholder('—')
+                    ->sortable()
+                    ->color(fn (?\Carbon\CarbonInterface $state): ?string => $state && $state->isPast() ? 'warning' : null)
+                    ->toggleable(),
+                TextColumn::make('created_at')->label('Received')->dateTime('j M Y, H:i')->sortable(),
                 TextColumn::make('read_at')
                     ->label('Read')
                     ->badge()
                     ->state(fn (Enquiry $record): string => $record->read_at ? 'Read' : 'Unread')
-                    ->color(fn (string $state): string => $state === 'Read' ? 'gray' : 'warning'),
+                    ->color(fn (string $state): string => $state === 'Read' ? 'gray' : 'warning')
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
@@ -112,15 +131,19 @@ class EnquiryResource extends Resource
                 SelectFilter::make('job_type')->label('Job type')->options(JobType::class),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->iconButton(),
+                EditAction::make()->iconButton(),
                 Action::make('call')
                     ->label('Call')
+                    ->iconButton()
                     ->icon(Heroicon::OutlinedPhone)
+                    ->tooltip('Call this customer')
                     ->url(fn (Enquiry $record): string => Phone::tel($record->phone)),
                 Action::make('whatsapp')
                     ->label('WhatsApp')
+                    ->iconButton()
                     ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                    ->tooltip('Open WhatsApp')
                     ->url(
                         fn (Enquiry $record): string => Phone::whatsapp($record->phone) ?? '',
                         true,

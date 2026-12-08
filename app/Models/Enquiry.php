@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Model;
     'status',
     'internal_notes',
     'read_at',
+    'follow_up_at',
     'ip_address',
 ])]
 class Enquiry extends Model
@@ -35,6 +36,7 @@ class Enquiry extends Model
             'job_type' => JobType::class,
             'status' => EnquiryStatus::class,
             'read_at' => 'datetime',
+            'follow_up_at' => 'datetime',
         ];
     }
 
