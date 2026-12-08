@@ -38,7 +38,7 @@ COPY --from=vendor /app/vendor ./vendor
 
 RUN npm run build
 
-FROM php:8.3.36-fpm-bookworm AS runtime
+FROM php:8.4-fpm-bookworm AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     COMPOSER_ALLOW_SUPERUSER=1 \

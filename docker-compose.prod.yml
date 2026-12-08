@@ -1,6 +1,6 @@
 # Production compose for Esthetic Renovations.
 # Install path on server: /opt/edsthetic
-# Reverse proxied by Nginx Proxy Manager: edsthetic.co.za -> 127.0.0.1:8094
+# Reverse proxied by Nginx Proxy Manager: edsthetic.co.za -> 127.0.0.1:8084
 #
 # Put COMPOSE_FILE=docker-compose.prod.yml in .env on the server so bare
 # `docker compose` always targets this file.
@@ -23,7 +23,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8094:80"
+      - "8084:80"
     volumes:
       - edsthetic-storage:/var/www/html/storage
     command: ["app"]
